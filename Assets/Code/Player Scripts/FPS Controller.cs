@@ -37,7 +37,8 @@ public class FPSController : MonoBehaviour
     public KeyCode m_DownKey = KeyCode.S;
     public KeyCode m_JumpKey = KeyCode.Space;
     public KeyCode m_SprintKey = KeyCode.LeftShift;
-    public int m_ShootButton = 0;
+    public int m_ShootBluePortalButton = 0;
+    public int m_ShootOrangePortalButton = 1;
 
     /*
     [Header("Animations")]
@@ -109,8 +110,8 @@ public class FPSController : MonoBehaviour
             l_Direction -= transform.forward;
 
         float l_Speed = m_Speed;
-        //if (Input.GetKeyDown(m_SprintKey))
-        //    l_Speed = m_SprintSpeed;
+        if (Input.GetKeyDown(m_SprintKey))
+            l_Speed = m_SprintSpeed;
 
         if (Input.GetKeyDown(m_JumpKey) && m_CoyoteTimeCounter > 0)
         {
@@ -135,9 +136,12 @@ public class FPSController : MonoBehaviour
         else if (m_CoyoteTimeCounter > 0)
             m_CoyoteTimeCounter -= Time.deltaTime; // Decrease counter when in the air
     
-        if (CanShoot() && MustShoot())
+        if (CanShoot())
         {
-            Shoot(m_BluePortal);
+            if (MustShootBlue())
+                Shoot(m_BluePortal);
+            else if (MustShootOrange())
+                Shoot(m_OrangePortal);
         }
     }
 
@@ -146,9 +150,13 @@ public class FPSController : MonoBehaviour
         return true;
     }
 
-    private bool MustShoot()
+    private bool MustShootBlue()
     {
-        return Input.GetMouseButtonDown(m_ShootButton);
+        return Input.GetMouseButtonDown(m_ShootBluePortalButton);
+    }
+    private bool MustShootOrange()
+    {
+        return Input.GetMouseButtonDown(m_ShootOrangePortalButton);
     }
 
     private void Shoot(Portal _Portal)
@@ -159,21 +167,12 @@ public class FPSController : MonoBehaviour
         if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
         {
             if (_Portal.IsValidPosition(l_RaycastHit.point, l_RaycastHit.normal))
-            {
                 _Portal.gameObject.SetActive(true);
-                Debug.Log("Player has shoot in a valid position");
-            }
             else
-            {
-                Debug.Log("Player did not shoot in a valid position");
                 _Portal.gameObject.SetActive(false);
-            }
         }
         else
-        {
-            Debug.Log("RayCast did not collition");
             _Portal.gameObject.SetActive(false);
-        }
 
     }
     private void SetShootWeaponAnimation()
