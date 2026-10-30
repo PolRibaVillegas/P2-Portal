@@ -46,6 +46,13 @@ public class FPSController : MonoBehaviour
     public AnimationClip m_ShootClip;
     */
 
+    public LayerMask m_ShootLayerMask;
+
+    [Header("Portals")]
+    public Portal m_BluePortal;
+    public Portal m_OrangePortal;
+    public float m_MaxShootDistance = 20.0f;
+
     private void Awake()
     {
         m_CharacterController = GetComponent<CharacterController>();
@@ -127,6 +134,51 @@ public class FPSController : MonoBehaviour
             m_CoyoteTimeCounter = m_CoyoteTime; // Reset counter when grounded
         else if (m_CoyoteTimeCounter > 0)
             m_CoyoteTimeCounter -= Time.deltaTime; // Decrease counter when in the air
+    
+        if (CanShoot() && MustShoot())
+        {
+            Shoot(m_BluePortal);
+        }
+    }
+
+    private bool CanShoot()
+    {
+        return true;
+    }
+
+    private bool MustShoot()
+    {
+        return Input.GetMouseButtonDown(m_ShootButton);
+    }
+
+    private void Shoot(Portal _Portal)
+    {
+        Debug.Log("Shooting.");
+        SetShootWeaponAnimation();
+        Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
+        if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
+        {
+            if (_Portal.IsValidPosition(l_RaycastHit.point, l_RaycastHit.normal))
+            {
+                _Portal.gameObject.SetActive(true);
+                Debug.Log("Player has shoot in a valid position");
+            }
+            else
+            {
+                Debug.Log("Player did not shoot in a valid position");
+                _Portal.gameObject.SetActive(false);
+            }
+        }
+        else
+        {
+            Debug.Log("RayCast did not collition");
+            _Portal.gameObject.SetActive(false);
+        }
+
+    }
+    private void SetShootWeaponAnimation()
+    {
+        return;
     }
 
     private void OnTriggerEnter(Collider other)
