@@ -6,6 +6,7 @@ using static UnityEditor.Progress;
 public class FPSController : MonoBehaviour
 {
     public Transform m_PitchController;
+    public Camera m_Camera;
 
     private float m_Yaw;
     private float m_Pitch;
@@ -19,7 +20,7 @@ public class FPSController : MonoBehaviour
     private float m_VerticalSpeed;
     public float m_SprintSpeed;
     public float m_JumpSpeed;
-
+    
     // Coyote Time:
     private float m_CoyoteTime = 0.2f;
     private float m_CoyoteTimeCounter;
@@ -35,7 +36,15 @@ public class FPSController : MonoBehaviour
     public KeyCode m_UpKey = KeyCode.W;
     public KeyCode m_DownKey = KeyCode.S;
     public KeyCode m_JumpKey = KeyCode.Space;
+    public KeyCode m_SprintKey = KeyCode.LeftShift;
     public int m_ShootButton = 0;
+
+    /*
+    [Header("Animations")]
+    private Animation m_Animation;
+    public AnimationClip m_IdleClip;
+    public AnimationClip m_ShootClip;
+    */
 
     private void Awake()
     {
@@ -52,7 +61,6 @@ public class FPSController : MonoBehaviour
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         // GameController.GetGameController().SetPlayer(this);
 
-        // Initialize Coyote Time counter
         m_CoyoteTimeCounter = 0.0f;
     }
 
@@ -94,17 +102,19 @@ public class FPSController : MonoBehaviour
             l_Direction -= transform.forward;
 
         float l_Speed = m_Speed;
-        
-        if (Input.GetKeyDown(m_JumpKey) && m_CoyoteTimeCounter > 0) // Now we will check if the player has coyote time available when jumping
+        //if (Input.GetKeyDown(m_SprintKey))
+        //    l_Speed = m_SprintSpeed;
+
+        if (Input.GetKeyDown(m_JumpKey) && m_CoyoteTimeCounter > 0)
         {
             m_VerticalSpeed = m_JumpSpeed;
-            m_CoyoteTimeCounter = 0; // Reset coyote time counter after jumping
+            m_CoyoteTimeCounter = 0;
         }
 
         m_VerticalSpeed = m_VerticalSpeed + Physics.gravity.y * Time.deltaTime;
 
         l_Direction.Normalize();
-        l_Direction = l_Direction * m_Speed * Time.deltaTime;
+        l_Direction = l_Direction * l_Speed * Time.deltaTime;
         l_Direction.y = m_VerticalSpeed * Time.deltaTime;
         CollisionFlags l_CollisionFlags = m_CharacterController.Move(l_Direction);
         if ((l_CollisionFlags & CollisionFlags.CollidedBelow) != 0)
