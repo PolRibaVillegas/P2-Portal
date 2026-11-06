@@ -24,6 +24,18 @@ public class FPSController : MonoBehaviour
     public float m_JumpSpeed;
     private Vector3 m_Direction;
 
+    [Header("Grab")]
+    private bool m_AttachingObject;
+    private bool m_ObjectAttached;
+    private Rigidbody m_GrabObject;
+    public Transform m_GrabTransform;
+    public float m_GrabTime = 1.0f; // esto seguramente esta mal, he duplicado sin querer el m_TimeToGrab
+    public float m_TimeToGrab = 0.8f;
+    public float m_ShootAttackedObjectForce = 20.0f;
+
+    // variable para tener una aseguranza de cuando soltamos el botón para disparar que no 
+    private bool m_BufferWhenShootingObject = false;
+
     // Coyote Time:
     private float m_CoyoteTime = 0.2f;
     private float m_CoyoteTimeCounter;
@@ -39,6 +51,7 @@ public class FPSController : MonoBehaviour
     public KeyCode m_UpKey = KeyCode.W;
     public KeyCode m_DownKey = KeyCode.S;
     public KeyCode m_JumpKey = KeyCode.Space;
+    public KeyCode m_GrabObjetKey = KeyCode.E;
     public KeyCode m_SprintKey = KeyCode.LeftShift;
     public int m_ShootBluePortalButton = 0;
     public int m_ShootOrangePortalButton = 1;
@@ -144,7 +157,7 @@ public class FPSController : MonoBehaviour
             m_CoyoteTimeCounter = m_CoyoteTime; // Reset counter when grounded
         else if (m_CoyoteTimeCounter > 0)
             m_CoyoteTimeCounter -= Time.deltaTime; // Decrease counter when in the air
-    
+        
         if (CanShoot())
         {
             // Preview
@@ -165,10 +178,80 @@ public class FPSController : MonoBehaviour
                 Shoot(m_OrangePortal);
             }
         }
+
+        if (CanGrabObject())
+            GrabObject();
+
+        UpdateAttachingObject();
+        UpdateAttachedObject();
+    }
+
+    bool CanGrabObject()
+    {
+        return Input.GetKeyDown(m_GrabObjetKey) && !m_AttachingObject && !m_ObjectAttached;
+    }
+
+    void GrabObject()
+    {
+        Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
+        if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
+        {
+            if (l_RaycastHit.collider.CompareTag("Cube"))
+                GrabObject(l_RaycastHit.collider);
+        }
+    }
+    void GrabObject(Collider _Collider)
+    {
+        m_GrabObject = _Collider.GetComponent<Rigidbody>();
+        m_GrabObject.isKinematic = true;
+        m_AttachingObject = true;
+        m_GrabObject.transform.SetParent(m_GrabTransform);
+        m_GrabTime = Time.time;
+    }
+
+    void UpdateAttachingObject()
+    {
+        if (m_AttachingObject)
+        {
+            float l_DiffTime = Time.time - m_GrabTime;
+            float l_Pct = Mathf.Min(1.0f, l_DiffTime / m_TimeToGrab);
+            m_GrabObject.transform.position = Vector3.Lerp(m_GrabObject.transform.position, m_GrabTransform.position, l_Pct);
+            m_GrabObject.transform.rotation = Quaternion.Lerp(m_GrabObject.transform.rotation, m_GrabTransform.rotation, l_Pct);
+
+            if (l_Pct == 1.0f)
+            {
+                m_AttachingObject = false;
+                m_ObjectAttached = true;
+            }
+        }
+    }
+
+    void UpdateAttachedObject()
+    {
+        if (m_ObjectAttached)
+        {
+            if (Input.GetKeyUp(m_GrabObjetKey))
+                ThrowAttackedObject(0.0f);
+            else if (Input.GetMouseButtonDown(m_ShootBluePortalButton))
+            {
+                m_BufferWhenShootingObject = true;
+                ThrowAttackedObject(m_ShootAttackedObjectForce);
+            }
+        }
+    }
+
+    void ThrowAttackedObject(float Force)
+    {
+        m_GrabObject.isKinematic = false;
+        m_GrabObject.linearVelocity = m_PitchController.forward * Force;
+        m_GrabObject.transform.SetParent(null);
+        m_ObjectAttached = false;
     }
 
     private bool CanShoot()
     {
+        if (m_AttachingObject || m_ObjectAttached)
+            return false;
         return true;
     }
 
@@ -184,7 +267,17 @@ public class FPSController : MonoBehaviour
 
     private bool MustShootBlue()
     {
-        return Input.GetMouseButtonUp(m_ShootBluePortalButton);
+        if (Input.GetMouseButtonUp(m_ShootBluePortalButton))
+        {
+            if (m_BufferWhenShootingObject)
+            {
+                m_BufferWhenShootingObject = false;
+                return false;
+            }
+            else return true;
+        }
+            
+        return false;
     }
 
     private bool MustShootOrange()
@@ -235,6 +328,10 @@ public class FPSController : MonoBehaviour
             Portal l_Portal = other.GetComponent<Portal>();
             if (CanTeleport(l_Portal))
                 Teleport(l_Portal);
+        }
+        else if (other.CompareTag("CompanionSpawner"))
+        {
+            other.GetComponent<CompanionSpawner>().Execute();
         }
     }
 

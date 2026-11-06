@@ -8,6 +8,7 @@ TagManager:
   - Cube
   - Portal
   - Deadzone
+  - CompanionSpawner
   layers:
   - Default
   - TransparentFX
