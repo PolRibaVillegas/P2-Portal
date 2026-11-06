@@ -381,9 +381,10 @@ GameObject:
   m_Component:
   - component: {fileID: 7169305929815097775}
   - component: {fileID: 7880136225216576029}
+  - component: {fileID: 2703104563970680826}
   m_Layer: 0
   m_Name: BluePortal
-  m_TagString: Untagged
+  m_TagString: Portal
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -433,6 +434,27 @@ MonoBehaviour:
   - {fileID: 2924344072846824497}
   m_RaycastValidationOffsetDistance: 0.1
   m_MaxAngleValidation: 5
+--- !u!65 &2703104563970680826
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8405446357060909949}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7056341, y: 2.3503065, z: 0.20663524}
+  m_Center: {x: 0.019429684, y: 0.011318684, z: -0.014449477}
 --- !u!1 &8502736833663970120
 GameObject:
   m_ObjectHideFlags: 0

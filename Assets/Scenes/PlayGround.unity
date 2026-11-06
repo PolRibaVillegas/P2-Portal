@@ -1602,8 +1602,9 @@ MonoBehaviour:
   m_MinPitch: -80
   m_MaxPitch: 80
   m_Speed: 4.25
-  m_SprintSpeed: 8
-  m_JumpSpeed: 5.5
+  m_SprintSpeed: 7
+  m_JumpSpeed: 4.5
+  m_TeleportPortalOffset: 1.2
   m_LeftKey: 97
   m_RightKey: 100
   m_UpKey: 119
@@ -2620,6 +2621,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2703104563970680826, guid: 67703813290f8c445864c2e8ca963e2f, type: 3}
+      propertyPath: m_Size.z
+      value: 0.075657845
+      objectReference: {fileID: 0}
+    - target: {fileID: 2703104563970680826, guid: 67703813290f8c445864c2e8ca963e2f, type: 3}
+      propertyPath: m_Center.z
+      value: 0.0028214455
+      objectReference: {fileID: 0}
     - target: {fileID: 7169305929815097775, guid: 67703813290f8c445864c2e8ca963e2f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 11.16

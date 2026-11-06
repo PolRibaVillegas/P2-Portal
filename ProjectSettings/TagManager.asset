@@ -5,6 +5,9 @@ TagManager:
   serializedVersion: 3
   tags:
   - PortalEnabled
+  - Cube
+  - Portal
+  - Deadzone
   layers:
   - Default
   - TransparentFX

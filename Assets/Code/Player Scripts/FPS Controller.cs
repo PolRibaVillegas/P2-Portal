@@ -1,6 +1,8 @@
 using TMPro;
+using TreeEditor;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 using static UnityEditor.Progress;
 
 public class FPSController : MonoBehaviour
@@ -20,7 +22,8 @@ public class FPSController : MonoBehaviour
     private float m_VerticalSpeed;
     public float m_SprintSpeed;
     public float m_JumpSpeed;
-    
+    private Vector3 m_Direction;
+
     // Coyote Time:
     private float m_CoyoteTime = 0.2f;
     private float m_CoyoteTimeCounter;
@@ -53,6 +56,8 @@ public class FPSController : MonoBehaviour
     public Portal m_BluePortal;
     public Portal m_OrangePortal;
     public float m_MaxShootDistance = 20.0f;
+    public float m_TeleportPortalOffset = 1.0f;
+    public float m_MaxValidAngle = 40.0f;
 
     [Header("PortalsPreview")]
     public PortalPreview m_BluePortalPreview;
@@ -94,7 +99,7 @@ public class FPSController : MonoBehaviour
         transform.rotation = Quaternion.Euler(0.0f, m_Yaw, 0.0f);
         m_PitchController.localRotation = Quaternion.Euler(m_Pitch, 0.0f, 0.0f);
 
-        Vector3 l_Direction = Vector3.zero;
+        m_Direction = Vector3.zero;
         Vector3 l_Right = transform.right;
         Vector3 l_Forward = transform.forward;
 
@@ -104,17 +109,17 @@ public class FPSController : MonoBehaviour
         l_Forward.Normalize();
 
         if (Input.GetKey(m_RightKey))
-            l_Direction = transform.right;
+            m_Direction = transform.right;
         else if (Input.GetKey(m_LeftKey))
-            l_Direction = -transform.right;
+            m_Direction = -transform.right;
 
         if (Input.GetKey(m_UpKey))
-            l_Direction += transform.forward;
+            m_Direction += transform.forward;
         else if (Input.GetKey(m_DownKey))
-            l_Direction -= transform.forward;
+            m_Direction -= transform.forward;
 
         float l_Speed = m_Speed;
-        if (Input.GetKeyDown(m_SprintKey))
+        if (Input.GetKey(m_SprintKey))
             l_Speed = m_SprintSpeed;
 
         if (Input.GetKeyDown(m_JumpKey) && m_CoyoteTimeCounter > 0)
@@ -125,8 +130,8 @@ public class FPSController : MonoBehaviour
 
         m_VerticalSpeed = m_VerticalSpeed + Physics.gravity.y * Time.deltaTime;
 
-        l_Direction.Normalize();
-        l_Direction = l_Direction * l_Speed * Time.deltaTime;
+        m_Direction.Normalize();
+        Vector3 l_Direction = m_Direction * l_Speed * Time.deltaTime;
         l_Direction.y = m_VerticalSpeed * Time.deltaTime;
         CollisionFlags l_CollisionFlags = m_CharacterController.Move(l_Direction);
         if ((l_CollisionFlags & CollisionFlags.CollidedBelow) != 0)
@@ -225,11 +230,38 @@ public class FPSController : MonoBehaviour
     {
         if (other.CompareTag("Deadzone"))
             Kill();
+        else if (other.CompareTag("Portal"))
+        {
+            var l_Portal = other.GetComponent<Portal>();
+            if (CanTeleport(l_Portal))
+            Teleport(l_Portal);
+        }
     }
 
     private void OnTriggerExit(Collider other)
     {
         // nothing here RN
+    }
+
+    bool CanTeleport(Portal l_Portal)
+    {
+        float l_MaxDotAngle = Mathf.Cos(m_MaxValidAngle*Mathf.Deg2Rad);
+        float l_DotAngle = Vector3.Dot(-m_Direction, l_Portal.transform.forward);
+        return l_DotAngle >= l_MaxDotAngle;
+    }
+    void Teleport(Portal _Portal)
+    {
+        Vector3 l_WorldPosition = transform.position + m_Direction * m_TeleportPortalOffset;
+        Vector3 l_WorldForward = transform.forward;
+        Vector3 l_LocalPosition = _Portal.m_OtherPortalTransform.InverseTransformPoint(l_WorldPosition);
+        Vector3 l_LocalForward = _Portal.m_OtherPortalTransform.InverseTransformDirection(l_WorldForward);
+
+        m_CharacterController.enabled = false;
+        transform.position = _Portal.m_MirrorPortal.transform.TransformPoint(l_LocalPosition);
+        transform.forward = _Portal.m_MirrorPortal.transform.TransformDirection(l_LocalForward);
+        m_Yaw = transform.rotation.eulerAngles.y;
+        m_Direction = Vector3.zero;
+        m_CharacterController.enabled = true;
     }
 
     void Kill()
