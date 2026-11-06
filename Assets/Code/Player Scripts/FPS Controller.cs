@@ -232,9 +232,9 @@ public class FPSController : MonoBehaviour
             Kill();
         else if (other.CompareTag("Portal"))
         {
-            var l_Portal = other.GetComponent<Portal>();
+            Portal l_Portal = other.GetComponent<Portal>();
             if (CanTeleport(l_Portal))
-            Teleport(l_Portal);
+                Teleport(l_Portal);
         }
     }
 
@@ -243,10 +243,10 @@ public class FPSController : MonoBehaviour
         // nothing here RN
     }
 
-    bool CanTeleport(Portal l_Portal)
+    bool CanTeleport(Portal _Portal)
     {
         float l_MaxDotAngle = Mathf.Cos(m_MaxValidAngle*Mathf.Deg2Rad);
-        float l_DotAngle = Vector3.Dot(-m_Direction, l_Portal.transform.forward);
+        float l_DotAngle = Vector3.Dot(-m_Direction, _Portal.transform.forward);
         return l_DotAngle >= l_MaxDotAngle;
     }
     void Teleport(Portal _Portal)

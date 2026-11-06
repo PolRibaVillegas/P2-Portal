@@ -1559,7 +1559,7 @@ GameObject:
   - component: {fileID: 1687454084}
   m_Layer: 3
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1604,7 +1604,6 @@ MonoBehaviour:
   m_Speed: 4.25
   m_SprintSpeed: 7
   m_JumpSpeed: 4.5
-  m_TeleportPortalOffset: 1.2
   m_LeftKey: 97
   m_RightKey: 100
   m_UpKey: 119
@@ -1619,6 +1618,8 @@ MonoBehaviour:
   m_BluePortal: {fileID: 8417948323329197797}
   m_OrangePortal: {fileID: 5116365396432818079}
   m_MaxShootDistance: 45
+  m_TeleportPortalOffset: 1.2
+  m_MaxValidAngle: 40
   m_BluePortalPreview: {fileID: 968157535}
   m_OrangePortalPreview: {fileID: 310717864}
 --- !u!143 &1687454085
@@ -2623,11 +2624,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2703104563970680826, guid: 67703813290f8c445864c2e8ca963e2f, type: 3}
       propertyPath: m_Size.z
-      value: 0.075657845
+      value: 0.40248728
       objectReference: {fileID: 0}
     - target: {fileID: 2703104563970680826, guid: 67703813290f8c445864c2e8ca963e2f, type: 3}
       propertyPath: m_Center.z
-      value: 0.0028214455
+      value: 0.16623616
       objectReference: {fileID: 0}
     - target: {fileID: 7169305929815097775, guid: 67703813290f8c445864c2e8ca963e2f, type: 3}
       propertyPath: m_LocalPosition.x
