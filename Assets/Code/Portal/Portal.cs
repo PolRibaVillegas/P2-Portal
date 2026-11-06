@@ -13,6 +13,11 @@ public class Portal : MonoBehaviour
     public float m_RaycastValidationOffsetDistance = 0.1f;
     public float m_MaxAngleValidation = 5.0f;
 
+    private void Start()
+    {
+        gameObject.SetActive(false);
+    }
+
     private void Update()
     {
         // Reposition the camera perspective

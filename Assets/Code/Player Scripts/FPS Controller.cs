@@ -54,6 +54,10 @@ public class FPSController : MonoBehaviour
     public Portal m_OrangePortal;
     public float m_MaxShootDistance = 20.0f;
 
+    [Header("PortalsPreview")]
+    public PortalPreview m_BluePortalPreview;
+    public PortalPreview m_OrangePortalPreview;
+
     private void Awake()
     {
         m_CharacterController = GetComponent<CharacterController>();
@@ -138,10 +142,23 @@ public class FPSController : MonoBehaviour
     
         if (CanShoot())
         {
+            // Preview
+            if (MustShowBlue())
+                ShowPortalPreview(m_BluePortalPreview);
+            else if (MustShowOrange())
+                ShowPortalPreview(m_OrangePortalPreview);
+            
+            // Shoot
             if (MustShootBlue())
+            {
+                m_BluePortalPreview.gameObject.SetActive(false);
                 Shoot(m_BluePortal);
+            }
             else if (MustShootOrange())
+            {
+                m_OrangePortalPreview.gameObject.SetActive(false);
                 Shoot(m_OrangePortal);
+            }
         }
     }
 
@@ -150,18 +167,42 @@ public class FPSController : MonoBehaviour
         return true;
     }
 
+    private bool MustShowBlue()
+    {
+        return Input.GetMouseButton(m_ShootBluePortalButton);
+    }
+
+    private bool MustShowOrange()
+    {
+        return Input.GetMouseButton(m_ShootOrangePortalButton);
+    }
+
     private bool MustShootBlue()
     {
-        return Input.GetMouseButtonDown(m_ShootBluePortalButton);
+        return Input.GetMouseButtonUp(m_ShootBluePortalButton);
     }
+
     private bool MustShootOrange()
     {
-        return Input.GetMouseButtonDown(m_ShootOrangePortalButton);
+        return Input.GetMouseButtonUp(m_ShootOrangePortalButton);
+    }
+
+    private void ShowPortalPreview(PortalPreview _PortalPreview)
+    {
+        Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
+        if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
+        {
+            if (_PortalPreview.IsValidPosition(l_RaycastHit.point, l_RaycastHit.normal))
+                _PortalPreview.gameObject.SetActive(true);
+            else
+                _PortalPreview.gameObject.SetActive(false);
+        }
+        else
+            _PortalPreview.gameObject.SetActive(false);
     }
 
     private void Shoot(Portal _Portal)
     {
-        Debug.Log("Shooting.");
         SetShootWeaponAnimation();
         Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
         if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
@@ -173,8 +214,8 @@ public class FPSController : MonoBehaviour
         }
         else
             _Portal.gameObject.SetActive(false);
-
     }
+
     private void SetShootWeaponAnimation()
     {
         return;
