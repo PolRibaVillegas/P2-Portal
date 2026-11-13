@@ -1329,10 +1329,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3896958241904753713, guid: 45f078739b0f7bf4c97b088d2f4c2e63, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 806551876}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45f078739b0f7bf4c97b088d2f4c2e63, type: 3}
 --- !u!1001 &479900500
 PrefabInstance:
@@ -1789,10 +1786,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3896958241904753713, guid: 45f078739b0f7bf4c97b088d2f4c2e63, type: 3}
-      insertIndex: 1
-      addedObject: {fileID: 1589168052}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 45f078739b0f7bf4c97b088d2f4c2e63, type: 3}
 --- !u!1 &613766608
 GameObject:
@@ -2523,32 +2517,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 421742197}
   m_LocalEulerAnglesHint: {x: 0, y: -37, z: 0}
---- !u!1 &806551874 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3896958241904753713, guid: 45f078739b0f7bf4c97b088d2f4c2e63, type: 3}
-  m_PrefabInstance: {fileID: 437779216}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &806551876
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 806551874}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2626352, y: 1.8398976, z: 1.2342763}
-  m_Center: {x: -0.335279, y: -0.019438982, z: 0.051203012}
 --- !u!1 &807762332
 GameObject:
   m_ObjectHideFlags: 0
@@ -4324,32 +4292,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1589168049 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3896958241904753713, guid: 45f078739b0f7bf4c97b088d2f4c2e63, type: 3}
-  m_PrefabInstance: {fileID: 605982774}
-  m_PrefabAsset: {fileID: 0}
---- !u!65 &1589168052
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1589168049}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.2626352, y: 1.8398976, z: 1.2342763}
-  m_Center: {x: -0.335279, y: -0.019438982, z: 0.051203012}
 --- !u!1001 &1591222215
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4722,8 +4664,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FPSController
   m_PitchController: {fileID: 421742197}
   m_Camera: {fileID: 2037914589}
-  m_YawSpeed: 200
-  m_PitchSpeed: 200
+  m_YawSpeed: 360
+  m_PitchSpeed: 360
   m_InvertedYaw: 0
   m_InvertedPitch: 1
   m_MinPitch: -80

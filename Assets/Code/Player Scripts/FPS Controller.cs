@@ -7,6 +7,14 @@ using static UnityEditor.Progress;
 
 public class FPSController : MonoBehaviour
 {
+    private enum PlayerStates
+    {
+        ALIVE = 0,
+        DEAD
+    }
+
+    private PlayerStates m_PlayerState;
+
     public Transform m_PitchController;
     public Camera m_Camera;
 
@@ -83,12 +91,14 @@ public class FPSController : MonoBehaviour
 
     private void Start()
     {
+        m_PlayerState = PlayerStates.ALIVE;
         m_StartPosition = transform.position;
         m_StartRotation = transform.rotation;
         m_Yaw = transform.rotation.eulerAngles.y;
         m_Pitch = m_PitchController.eulerAngles.x;
         m_VerticalSpeed = 0;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
+        
         // GameController.GetGameController().SetPlayer(this);
 
         m_CoyoteTimeCounter = 0.0f;
@@ -96,6 +106,9 @@ public class FPSController : MonoBehaviour
 
     private void Update()
     {
+        if (m_PlayerState == PlayerStates.DEAD)
+            return;
+
         float l_MouseX = Input.GetAxis("Mouse X");
         float l_MouseY = Input.GetAxis("Mouse Y");
 
@@ -363,10 +376,20 @@ public class FPSController : MonoBehaviour
 
     void Kill()
     {
+        if (m_PlayerState == PlayerStates.DEAD)
+            return;
+
         /* StartCoroutine(GameController.GetGameController().GetFade().FadeIn(() => {
             GameController.GetGameController().GetFade().gameObject.SetActive(false);
             GameController.GetGameController().Restart();
         })); */
+
+        m_PlayerState = PlayerStates.DEAD;
+    }
+
+    public void OnLaser()
+    {
+        Kill();
     }
 
     public void Restart()
@@ -375,5 +398,7 @@ public class FPSController : MonoBehaviour
         transform.position = m_StartPosition;
         transform.rotation = m_StartRotation;
         m_CharacterController.enabled = true;
+
+        m_PlayerState = PlayerStates.ALIVE;
     }
 }
