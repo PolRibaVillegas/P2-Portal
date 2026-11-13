@@ -379,6 +379,8 @@ public class FPSController : MonoBehaviour
         if (m_PlayerState == PlayerStates.DEAD)
             return;
 
+        Debug.Log("Estoy turbomuerto");
+
         /* StartCoroutine(GameController.GetGameController().GetFade().FadeIn(() => {
             GameController.GetGameController().GetFade().gameObject.SetActive(false);
             GameController.GetGameController().Restart();
