@@ -37,8 +37,9 @@ public class FPSController : MonoBehaviour
     private bool m_ObjectAttached;
     private Rigidbody m_GrabObject;
     public Transform m_GrabTransform;
-    public float m_GrabTime = 1.0f; // esto seguramente esta mal, he duplicado sin querer el m_TimeToGrab
+    public float m_GrabTime = 1.0f;
     public float m_TimeToGrab = 0.8f;
+    public float m_MaxGrabDistance;
     public float m_ShootAttackedObjectForce = 20.0f;
 
     // variable para tener una aseguranza de cuando soltamos el botón para disparar que no 
@@ -207,9 +208,13 @@ public class FPSController : MonoBehaviour
     void GrabObject()
     {
         Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
-        if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
+        if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxGrabDistance, m_ShootLayerMask.value))
         {
             if (l_RaycastHit.collider.CompareTag("Cube"))
+                GrabObject(l_RaycastHit.collider);
+            else if (l_RaycastHit.collider.CompareTag("RefractionCube"))
+                GrabObject(l_RaycastHit.collider);
+            else if (l_RaycastHit.collider.CompareTag("Turret"))
                 GrabObject(l_RaycastHit.collider);
         }
     }

@@ -52,9 +52,6 @@ public class CompanionCube : MonoBehaviour
 
     void Kill()
     {
-        /* StartCoroutine(GameController.GetGameController().GetFade().FadeIn(() => {
-            GameController.GetGameController().GetFade().gameObject.SetActive(false);
-            GameController.GetGameController().Restart();
-        })); */
+        this.gameObject.SetActive(false);
     }
 }

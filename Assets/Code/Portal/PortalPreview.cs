@@ -46,5 +46,6 @@ public class PortalPreview : MonoBehaviour
                 return false;
         }
         return true;
+           
     }
 }
