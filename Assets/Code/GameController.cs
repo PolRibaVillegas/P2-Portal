@@ -10,9 +10,8 @@ public class GameController : MonoBehaviour
     static GameController m_GameController = null;
     public KeyCode m_RestarKeyCode = KeyCode.F5;
     FPSController m_Player;
-    InGameUI m_IngameUI;
-    List<DroneEnemy> m_Enemies = new List<DroneEnemy>();
-    Fade m_Fade;
+    //InGameUI m_IngameUI;
+    //Fade m_Fade;
 
     private void Awake()
     {
@@ -34,8 +33,8 @@ public class GameController : MonoBehaviour
     {
         yield return new WaitForEndOfFrame();
 
-        m_Fade.gameObject.SetActive(true);
-        StartCoroutine(m_Fade.FadeOut());
+        //m_Fade.gameObject.SetActive(true);
+        //StartCoroutine(m_Fade.FadeOut());
     }
 
     static public GameController GetGameController()
@@ -58,7 +57,7 @@ public class GameController : MonoBehaviour
         for (int i = 0; i < m_DestroyObjects.childCount; i++)
             GameObject.Destroy(m_DestroyObjects.GetChild(i).gameObject);
         m_Player.Restart();
-        StartCoroutine(m_Fade.FadeOut());
+        //StartCoroutine(m_Fade.FadeOut());
     }
 
     private void Update()
@@ -67,6 +66,7 @@ public class GameController : MonoBehaviour
             Restart();
     }
 
+    /*
     public void SetIngameUI(InGameUI _IngameUI)
     {
         m_IngameUI = _IngameUI;
@@ -77,15 +77,6 @@ public class GameController : MonoBehaviour
         return m_IngameUI;
     }
 
-    public void AddEnemy(DroneEnemy Enemy)
-    {
-        m_Enemies.Add(Enemy);
-    }
-
-    public List<DroneEnemy> GetEnemies()
-    {
-        return m_Enemies;
-    }
 
     public void SetFade(Fade _Fade)
     {
@@ -97,4 +88,5 @@ public class GameController : MonoBehaviour
     {
         return this.m_Fade;
     }
+    */
 }
