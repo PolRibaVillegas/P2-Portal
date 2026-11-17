@@ -11,6 +11,7 @@ TagManager:
   - CompanionSpawner
   - RefractionCube
   - Turret
+  - CheckPoint
   layers:
   - Default
   - TransparentFX

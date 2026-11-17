@@ -12,7 +12,7 @@ public class Portal : MonoBehaviour
     public List<Transform> m_ValidPositions;
     public float m_RaycastValidationOffsetDistance = 0.1f;
     public float m_MaxAngleValidation = 5.0f;
-
+  
     private void Start()
     {
         gameObject.SetActive(false);

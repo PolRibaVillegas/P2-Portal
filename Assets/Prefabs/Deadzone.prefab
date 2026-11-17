@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 1604534709840737500}
   - component: {fileID: 1724204213927509858}
   m_Layer: 0
-  m_Name: Lava
+  m_Name: Deadzone
   m_TagString: Deadzone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 7b24f999c5064d04da024c511616dca4, type: 2}
+  - {fileID: 2100000, guid: 6e76dc1295a288e4481cabaa66faf5d8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

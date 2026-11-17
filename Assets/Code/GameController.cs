@@ -6,10 +6,12 @@ using UnityEngine;
 
 public class GameController : MonoBehaviour
 {
-    public Transform m_DestroyObjects;
     static GameController m_GameController = null;
-    public KeyCode m_RestarKeyCode = KeyCode.F5;
-    FPSController m_Player;
+    private FPSController m_Player;
+    private List<Turret> m_Turrets = new List<Turret>();
+    private List<CompanionCube> m_CompanionCubes = new List<CompanionCube>();
+    private List<RefractionCube> m_RefractionCubes = new List<RefractionCube>();
+
     //InGameUI m_IngameUI;
     //Fade m_Fade;
 
@@ -22,11 +24,6 @@ public class GameController : MonoBehaviour
         }
         else
             GameObject.Destroy(gameObject);
-    }
-
-    private void Start()
-    {
-        
     }
 
     IEnumerator MakeThisLastStart()
@@ -52,18 +49,32 @@ public class GameController : MonoBehaviour
         return m_Player;
     }
 
-    public void Restart()
+    public void AddTurret(Turret _Turret)
     {
-        for (int i = 0; i < m_DestroyObjects.childCount; i++)
-            GameObject.Destroy(m_DestroyObjects.GetChild(i).gameObject);
-        m_Player.Restart();
-        //StartCoroutine(m_Fade.FadeOut());
+        m_Turrets.Add(_Turret);
     }
 
-    private void Update()
+    public void AddCompanionCube(CompanionCube _CompanionCube)
     {
-        if (Input.GetKeyDown(m_RestarKeyCode))
-            Restart();
+        m_CompanionCubes.Add(_CompanionCube);
+    }
+
+    public void AddRefractionCube(RefractionCube _RefractionCube)
+    {
+        m_RefractionCubes.Add(_RefractionCube);
+    }
+
+    public void Restart()
+    {
+        m_Player.Restart();
+        for (int i = 0; i < m_Turrets.Count; i++)
+            m_Turrets[i].Restart();
+        for (int i = 0; i < m_CompanionCubes.Count; i++)
+            m_CompanionCubes[i].Restart();
+        for (int i = 0; i < m_RefractionCubes.Count; i++)
+            m_RefractionCubes[i].Restart();
+
+        //StartCoroutine(m_Fade.FadeOut());
     }
 
     /*

@@ -7,6 +7,8 @@ using static UnityEditor.Progress;
 
 public class FPSController : MonoBehaviour
 {
+    public GameObject m_GameOverCanvas;
+
     private enum PlayerStates
     {
         ALIVE = 0,
@@ -64,6 +66,7 @@ public class FPSController : MonoBehaviour
     public KeyCode m_SprintKey = KeyCode.LeftShift;
     public int m_ShootBluePortalButton = 0;
     public int m_ShootOrangePortalButton = 1;
+    public KeyCode m_RestartKey = KeyCode.R;
 
     /*
     [Header("Animations")]
@@ -92,6 +95,8 @@ public class FPSController : MonoBehaviour
 
     private void Start()
     {
+        m_GameOverCanvas.SetActive(false);
+
         m_PlayerState = PlayerStates.ALIVE;
         m_StartPosition = transform.position;
         m_StartRotation = transform.rotation;
@@ -100,7 +105,7 @@ public class FPSController : MonoBehaviour
         m_VerticalSpeed = 0;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
         
-        // GameController.GetGameController().SetPlayer(this);
+        GameController.GetGameController().SetPlayer(this);
 
         m_CoyoteTimeCounter = 0.0f;
     }
@@ -108,8 +113,11 @@ public class FPSController : MonoBehaviour
     private void Update()
     {
         if (m_PlayerState == PlayerStates.DEAD)
+        {
+            if (MustRestart())
+                GameController.GetGameController().Restart();
             return;
-
+        }
         float l_MouseX = Input.GetAxis("Mouse X");
         float l_MouseY = Input.GetAxis("Mouse Y");
 
@@ -198,6 +206,11 @@ public class FPSController : MonoBehaviour
 
         UpdateAttachingObject();
         UpdateAttachedObject();
+    }
+
+    private bool MustRestart()
+    {
+        return Input.GetKey(m_RestartKey);
     }
 
     bool CanGrabObject()
@@ -351,6 +364,11 @@ public class FPSController : MonoBehaviour
         {
             other.GetComponent<CompanionSpawner>().Execute();
         }
+        else if (other.CompareTag("CheckPoint"))
+        {
+            m_StartPosition = other.transform.position;
+            other.gameObject.SetActive(false);
+        }
     }
 
     private void OnTriggerExit(Collider other)
@@ -360,6 +378,9 @@ public class FPSController : MonoBehaviour
 
     bool CanTeleport(Portal _Portal)
     {
+        if (!_Portal.m_MirrorPortal.gameObject.activeSelf)
+            return false;
+
         float l_MaxDotAngle = Mathf.Cos(m_MaxValidAngle*Mathf.Deg2Rad);
         float l_DotAngle = Vector3.Dot(-m_Direction, _Portal.transform.forward);
         return l_DotAngle >= l_MaxDotAngle;
@@ -381,10 +402,10 @@ public class FPSController : MonoBehaviour
 
     void Kill()
     {
+        m_GameOverCanvas.SetActive(true);
+
         if (m_PlayerState == PlayerStates.DEAD)
             return;
-
-        Debug.Log("Estoy turbomuerto");
 
         /* StartCoroutine(GameController.GetGameController().GetFade().FadeIn(() => {
             GameController.GetGameController().GetFade().gameObject.SetActive(false);
@@ -407,5 +428,7 @@ public class FPSController : MonoBehaviour
         m_CharacterController.enabled = true;
 
         m_PlayerState = PlayerStates.ALIVE;
+
+        m_GameOverCanvas.SetActive(false);
     }
 }

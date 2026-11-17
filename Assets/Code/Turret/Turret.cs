@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class Turret : MonoBehaviour
 {
+    private Vector3 m_InitialPosition;
+    private Quaternion m_InitialRotation;
+
     public LineRenderer m_Laser;
     public float m_MaxDistance;
     public LayerMask m_LaserLayerMask;
@@ -16,6 +19,13 @@ public class Turret : MonoBehaviour
     private void Awake()
     {
         m_Rigidbody = GetComponent<Rigidbody>();
+        m_InitialPosition = transform.position;
+        m_InitialRotation = transform.rotation;
+    }
+
+    private void Start()
+    {
+        GameController.GetGameController().AddTurret(this);
     }
 
     void Update()
@@ -67,6 +77,9 @@ public class Turret : MonoBehaviour
 
     bool CanTeleport(Portal _Portal)
     {
+        if (!_Portal.m_MirrorPortal.gameObject.activeSelf)
+            return false;
+
         float l_MaxDotAngle = Mathf.Cos(m_MaxValidAngle * Mathf.Deg2Rad);
         Vector3 l_Direction = m_Rigidbody.linearVelocity.normalized;
         float l_DotAngle = Vector3.Dot(-l_Direction, _Portal.transform.forward);
@@ -90,5 +103,15 @@ public class Turret : MonoBehaviour
         m_Rigidbody.isKinematic = false;
         m_Rigidbody.linearVelocity = _Portal.m_MirrorPortal.transform.TransformDirection(l_LocalLinearVelocity);
         transform.localScale = Vector3.one * transform.localScale.x * l_Scale; // considera lo de la escala
+    }
+
+    public void Restart()
+    {
+        this.gameObject.SetActive(true);
+        m_Rigidbody.isKinematic = true;
+        m_Rigidbody.isKinematic = false;
+        transform.position = m_InitialPosition;
+        transform.rotation = m_InitialRotation;
+        m_Laser.SetPosition(1, Vector3.forward * m_MaxDistance);
     }
 }

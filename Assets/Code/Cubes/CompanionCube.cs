@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class CompanionCube : MonoBehaviour
 {
+    private Vector3 m_InitialPosition;
+    private Quaternion m_InitialRotation;
+
     public float m_MaxValidAngle = 40.0f;
     Rigidbody m_Rigidbody;
     public float m_TeleportPortalOffset = 1.0f;
@@ -9,6 +12,13 @@ public class CompanionCube : MonoBehaviour
     private void Awake()
     {
         m_Rigidbody = GetComponent<Rigidbody>();
+        m_InitialPosition = transform.position;
+        m_InitialRotation = transform.rotation;
+    }
+
+    public void Start()
+    {
+        GameController.GetGameController().AddCompanionCube(this);
     }
 
     private void OnTriggerEnter(Collider other)
@@ -25,6 +35,9 @@ public class CompanionCube : MonoBehaviour
 
     bool CanTeleport(Portal _Portal)
     {
+        if (!_Portal.m_MirrorPortal.gameObject.activeSelf)
+            return false;
+
         float l_MaxDotAngle = Mathf.Cos(m_MaxValidAngle * Mathf.Deg2Rad);
         Vector3 l_Direction = m_Rigidbody.linearVelocity.normalized;
         float l_DotAngle = Vector3.Dot(-l_Direction, _Portal.transform.forward);
@@ -53,5 +66,14 @@ public class CompanionCube : MonoBehaviour
     void Kill()
     {
         this.gameObject.SetActive(false);
+    }
+
+    public void Restart()
+    {
+        this.gameObject.SetActive(true);
+        m_Rigidbody.isKinematic = true;
+        m_Rigidbody.isKinematic = false;
+        transform.position = m_InitialPosition;
+        transform.rotation = m_InitialRotation;
     }
 }
