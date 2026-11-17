@@ -4,6 +4,7 @@ public class CompanionCube : MonoBehaviour
 {
     private Vector3 m_InitialPosition;
     private Quaternion m_InitialRotation;
+    private Vector3 m_InitialScale;
 
     public float m_MaxValidAngle = 40.0f;
     Rigidbody m_Rigidbody;
@@ -14,6 +15,7 @@ public class CompanionCube : MonoBehaviour
         m_Rigidbody = GetComponent<Rigidbody>();
         m_InitialPosition = transform.position;
         m_InitialRotation = transform.rotation;
+        m_InitialScale = transform.localScale;
     }
 
     public void Start()
@@ -77,5 +79,6 @@ public class CompanionCube : MonoBehaviour
         m_Rigidbody.isKinematic = false;
         transform.position = m_InitialPosition;
         transform.rotation = m_InitialRotation;
+        transform.localScale = m_InitialScale;
     }
 }

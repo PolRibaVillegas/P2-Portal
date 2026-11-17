@@ -9,6 +9,8 @@ public class PortalButton : MonoBehaviour
     public UnityEvent m_Event;
     public UnityEvent m_OffEvent;
 
+    public FPSController m_Player;
+
     private void OnTriggerEnter(Collider other)
     {
         for (int i = 0; i < m_InteractorTag.Count; i++)
@@ -31,5 +33,11 @@ public class PortalButton : MonoBehaviour
                 break;
             }
         }
+    }
+
+    public void Win()
+    {
+        if (m_Player != null)
+            m_Player.Win();
     }
 }

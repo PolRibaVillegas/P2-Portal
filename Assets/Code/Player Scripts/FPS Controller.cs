@@ -1,13 +1,11 @@
-using TMPro;
-using TreeEditor;
 using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static UnityEditor.Progress;
 
 public class FPSController : MonoBehaviour
 {
     public GameObject m_GameOverCanvas;
+    public GameObject m_WinCanvas;
+    private bool m_Win = false;
 
     private enum PlayerStates
     {
@@ -44,15 +42,13 @@ public class FPSController : MonoBehaviour
     public float m_MaxGrabDistance;
     public float m_ShootAttackedObjectForce = 20.0f;
 
-    // variable para tener una aseguranza de cuando soltamos el botón para disparar que no 
-    private bool m_BufferWhenShootingObject = false;
-
     // Coyote Time:
     private float m_CoyoteTime = 0.2f;
     private float m_CoyoteTimeCounter;
 
     Vector3 m_StartPosition;
     Quaternion m_StartRotation;
+    Vector3 m_StartScale;
 
     CharacterController m_CharacterController;
 
@@ -103,10 +99,16 @@ public class FPSController : MonoBehaviour
     private void Start()
     {
         m_GameOverCanvas.SetActive(false);
+        m_WinCanvas.SetActive(false);
+
+        m_Win = false;
 
         m_PlayerState = PlayerStates.ALIVE;
+
         m_StartPosition = transform.position;
         m_StartRotation = transform.rotation;
+        m_StartScale = transform.localScale;
+
         m_Yaw = transform.rotation.eulerAngles.y;
         m_Pitch = m_PitchController.eulerAngles.x;
         m_VerticalSpeed = 0;
@@ -120,6 +122,9 @@ public class FPSController : MonoBehaviour
 
     private void Update()
     {
+        if (m_Win)
+            return;
+
         if (m_PlayerState == PlayerStates.DEAD)
         {
             if (MustRestart())
@@ -283,11 +288,8 @@ public class FPSController : MonoBehaviour
         {
             if (Input.GetKeyUp(m_GrabObjetKey))
                 ThrowAttackedObject(0.0f);
-            else if (Input.GetMouseButtonDown(m_ShootBluePortalButton))
-            {
-                m_BufferWhenShootingObject = true;
+            else if (Input.GetMouseButtonUp(m_ShootBluePortalButton))
                 ThrowAttackedObject(m_ShootAttackedObjectForce);
-            }
         }
     }
 
@@ -318,17 +320,7 @@ public class FPSController : MonoBehaviour
 
     private bool MustShootBlue()
     {
-        if (Input.GetMouseButtonUp(m_ShootBluePortalButton))
-        {
-            if (m_BufferWhenShootingObject)
-            {
-                m_BufferWhenShootingObject = false;
-                return false;
-            }
-            else return true;
-        }
-            
-        return false;
+        return Input.GetMouseButtonUp(m_ShootBluePortalButton);
     }
 
     private bool MustShootOrange()
@@ -426,15 +418,13 @@ public class FPSController : MonoBehaviour
 
     void Kill()
     {
+        if (m_Win) // just to make sure there's no strange bug when u win and then die, but this should never happen
+            return;
+
         m_GameOverCanvas.SetActive(true);
 
         if (m_PlayerState == PlayerStates.DEAD)
             return;
-
-        /* StartCoroutine(GameController.GetGameController().GetFade().FadeIn(() => {
-            GameController.GetGameController().GetFade().gameObject.SetActive(false);
-            GameController.GetGameController().Restart();
-        })); */
 
         m_PlayerState = PlayerStates.DEAD;
     }
@@ -449,10 +439,22 @@ public class FPSController : MonoBehaviour
         m_CharacterController.enabled = false;
         transform.position = m_StartPosition;
         transform.rotation = m_StartRotation;
+        transform.localScale = m_StartScale;
         m_CharacterController.enabled = true;
 
         m_PlayerState = PlayerStates.ALIVE;
 
         m_GameOverCanvas.SetActive(false);
+
+        m_BluePortal.gameObject.SetActive(false);
+        m_OrangePortal.gameObject.SetActive(false);
+        m_BluePortalPreview.gameObject.SetActive(false);
+        m_OrangePortalPreview.gameObject.SetActive(false);
+    }
+
+    public void Win()
+    {
+        m_WinCanvas.SetActive(true);
+        m_Win = true;
     }
 }

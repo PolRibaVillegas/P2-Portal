@@ -434,6 +434,14 @@ MonoBehaviour:
   - {fileID: 2924344072846824497}
   m_RaycastValidationOffsetDistance: 0.1
   m_MaxAngleValidation: 5
+  m_Laser: {fileID: 0}
+  m_MaxDistance: 20
+  m_LaserLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_PlayerLayerMask:
+    serializedVersion: 2
+    m_Bits: 9
 --- !u!65 &2703104563970680826
 BoxCollider:
   m_ObjectHideFlags: 0

@@ -39,9 +39,14 @@ public class RefractionCube : MonoBehaviour
             {
                 if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastPlayerHit, m_MaxDistance, m_PlayerLayerMask.value, QueryTriggerInteraction.Ignore))
                 {
+                    if (l_RaycastPlayerHit.collider.CompareTag("Turret"))
+                        l_RaycastPlayerHit.collider.GetComponent<Turret>().Kill();
+
                     GameObject l_Player = l_RaycastPlayerHit.transform.gameObject;
                     if (l_Player.GetComponent<FPSController>() != null)
                         l_Player.GetComponent<FPSController>().OnLaser();
+                    else if (l_Player.GetComponent<PortalButton>() != null)
+                        l_Player.GetComponent<PortalButton>().Win();
                 }
             }
         }
@@ -117,10 +122,6 @@ public class RefractionCube : MonoBehaviour
         m_Rigidbody.isKinematic = false;
         m_Rigidbody.linearVelocity = _Portal.m_MirrorPortal.transform.TransformDirection(l_LocalLinearVelocity);
         transform.localScale = Vector3.one * transform.localScale.x * l_Scale; // considera lo de la escala
-
-        //this.gameObject.transform.localScale = _Portal.m_MirrorPortal.transform.localScale;
-        // tengo que reajustar la escala del laser para que su local scale sea 1,1,1 y no se vea afectado por la escala del cubo
-        //this.m_Laser.transform.localScale = Vector3.one;
     }
 
     public void Restart()

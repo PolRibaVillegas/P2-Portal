@@ -40,6 +40,9 @@ public class Turret : MonoBehaviour
             l_Position = Vector3.forward * l_RaycastHit.distance;
             if (l_RaycastHit.collider.CompareTag("RefractionCube"))
                 l_RaycastHit.collider.GetComponent<RefractionCube>().Refract();
+            if (l_RaycastHit.collider.CompareTag("Turret"))
+                l_RaycastHit.collider.GetComponent<Turret>().Kill();
+
         }
 
         if (!l_Fallen)
@@ -70,7 +73,7 @@ public class Turret : MonoBehaviour
         }
     }
 
-    void Kill()
+    public void Kill()
     {
         this.gameObject.SetActive(false);
     }
@@ -103,10 +106,6 @@ public class Turret : MonoBehaviour
         m_Rigidbody.isKinematic = false;
         m_Rigidbody.linearVelocity = _Portal.m_MirrorPortal.transform.TransformDirection(l_LocalLinearVelocity);
         transform.localScale = Vector3.one * transform.localScale.x * l_Scale; // considera lo de la escala
-
-        //this.gameObject.transform.localScale = _Portal.m_MirrorPortal.transform.localScale;
-        // tengo que reajustar la escala del laser para que su local scale sea 1,1,1 y no se vea afectado por la escala del cubo
-        //this.m_Laser.transform.localScale = Vector3.one;
     }
 
     public void Restart()

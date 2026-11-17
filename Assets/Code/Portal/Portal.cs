@@ -16,6 +16,7 @@ public class Portal : MonoBehaviour
     private void Start()
     {
         gameObject.SetActive(false);
+
     }
 
     private void Update()
