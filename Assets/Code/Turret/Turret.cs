@@ -103,6 +103,10 @@ public class Turret : MonoBehaviour
         m_Rigidbody.isKinematic = false;
         m_Rigidbody.linearVelocity = _Portal.m_MirrorPortal.transform.TransformDirection(l_LocalLinearVelocity);
         transform.localScale = Vector3.one * transform.localScale.x * l_Scale; // considera lo de la escala
+
+        //this.gameObject.transform.localScale = _Portal.m_MirrorPortal.transform.localScale;
+        // tengo que reajustar la escala del laser para que su local scale sea 1,1,1 y no se vea afectado por la escala del cubo
+        //this.m_Laser.transform.localScale = Vector3.one;
     }
 
     public void Restart()

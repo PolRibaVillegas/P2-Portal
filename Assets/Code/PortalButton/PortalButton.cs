@@ -1,16 +1,35 @@
+using System.Collections.Generic;
 using System.Security.Cryptography;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class PortalButton : MonoBehaviour
 {
-    public string m_InteractorTag = "Player"; 
+    public List<string> m_InteractorTag; 
     public UnityEvent m_Event;
+    public UnityEvent m_OffEvent;
 
     private void OnTriggerEnter(Collider other)
     {
+        for (int i = 0; i < m_InteractorTag.Count; i++)
+        {
+            if (other.CompareTag(m_InteractorTag[i]))
+            {
+                m_Event.Invoke();
+                break;
+            }
+        }
+    }
 
-        if (other.CompareTag(m_InteractorTag))
-            m_Event.Invoke();
+    private void OnTriggerExit(Collider other)
+    {
+        for (int i = 0; i < m_InteractorTag.Count; i++)
+        {
+            if (other.CompareTag(m_InteractorTag[i]))
+            {
+                m_OffEvent.Invoke();
+                break;
+            }
+        }
     }
 }

@@ -61,6 +61,8 @@ public class CompanionCube : MonoBehaviour
         m_Rigidbody.isKinematic = false;
         m_Rigidbody.linearVelocity = _Portal.m_MirrorPortal.transform.TransformDirection(l_LocalLinearVelocity);
         transform.localScale = Vector3.one * transform.localScale.x * l_Scale; // considera lo de la escala
+
+        this.gameObject.transform.localScale = _Portal.m_MirrorPortal.transform.localScale;
     }
 
     void Kill()

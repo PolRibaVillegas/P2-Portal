@@ -88,6 +88,13 @@ public class FPSController : MonoBehaviour
     public PortalPreview m_BluePortalPreview;
     public PortalPreview m_OrangePortalPreview;
 
+    [Header("PortalsScrollScale")]
+    private float m_ScrollValue;
+    public float m_InitialScale = 1.0f;
+    public float m_MinScale = 0.5f;
+    public float m_MaxScale = 1.5f;
+    public float m_ScrollVelocity = 0.4f;
+
     private void Awake()
     {
         m_CharacterController = GetComponent<CharacterController>();
@@ -104,7 +111,8 @@ public class FPSController : MonoBehaviour
         m_Pitch = m_PitchController.eulerAngles.x;
         m_VerticalSpeed = 0;
         UnityEngine.Cursor.lockState = CursorLockMode.Locked;
-        
+        m_ScrollValue = m_InitialScale;
+
         GameController.GetGameController().SetPlayer(this);
 
         m_CoyoteTimeCounter = 0.0f;
@@ -206,6 +214,18 @@ public class FPSController : MonoBehaviour
 
         UpdateAttachingObject();
         UpdateAttachedObject();
+        UpdatePortalsScale();
+    }
+
+    private void UpdatePortalsScale()
+    {
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+
+        if (scroll != 0f)
+        {
+            m_ScrollValue += scroll * m_ScrollVelocity;
+            m_ScrollValue = Mathf.Clamp(m_ScrollValue, m_MinScale, m_MaxScale);
+        }
     }
 
     private bool MustRestart()
@@ -321,6 +341,7 @@ public class FPSController : MonoBehaviour
         Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
         if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
         {
+            _PortalPreview.transform.localScale = new Vector3(m_ScrollValue, m_ScrollValue, m_ScrollValue);
             if (_PortalPreview.IsValidPosition(l_RaycastHit.point, l_RaycastHit.normal))
                 _PortalPreview.gameObject.SetActive(true);
             else
@@ -336,6 +357,7 @@ public class FPSController : MonoBehaviour
         Ray l_Ray = m_Camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0.0f));
         if (Physics.Raycast(l_Ray, out RaycastHit l_RaycastHit, m_MaxShootDistance, m_ShootLayerMask.value))
         {
+            _Portal.transform.localScale = new Vector3(m_ScrollValue, m_ScrollValue, m_ScrollValue);
             if (_Portal.IsValidPosition(l_RaycastHit.point, l_RaycastHit.normal))
                 _Portal.gameObject.SetActive(true);
             else
@@ -398,6 +420,8 @@ public class FPSController : MonoBehaviour
         m_Yaw = transform.rotation.eulerAngles.y;
         m_Direction = Vector3.zero;
         m_CharacterController.enabled = true;
+
+        this.gameObject.transform.localScale = _Portal.m_MirrorPortal.transform.localScale;
     }
 
     void Kill()
